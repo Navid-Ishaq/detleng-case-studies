@@ -66,7 +66,7 @@ This was a **compatibility fix**, not a rebuild: one reviewed change to `chat-wi
 | Live check | Evidence seen | Outcome |
 |---|---|---|
 | Original revenue pilot | BigQuery 15,843,553.24 vs browser SQL 15,843,553.24; integrity/provenance shown | **MATCH** |
-| Task #92 — Month Over Month Growth | Verify popup visible; browser SQL shown executing | **Button confirmed; final comparison not captured** |
+| Task #92 — Month Over Month Growth | Browser SQL executed; SHA-256 verified; 24 live rows, 24 browser rows and 120 numeric comparisons | **MATCH** |
 | Task #96 — Yearly Revenue | Browser SQL completed; SHA-256 checked; six numeric comparisons | **MATCH** |
 | Task #100 — Top Products | Browser SQL completed; ten numeric comparisons | **MATCH** |
 
