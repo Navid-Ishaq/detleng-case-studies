@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A human-led, AI-assisted engineering build record: from three repositories to 100 DeTLeng AI Tasks and independent browser SQL verification.">
+  <meta name="theme-color" content="#12364f">
+  <title>How We Built ProofSQL — DeTLeng Engineering Story</title>
+  <link rel="canonical" href="https://casestudy.detleng.com/how-we-built-proofsql.html">
+  <link rel="icon" type="image/png" href="/favicon2.png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/how-we-built-proofsql.css">
+  <script src="/how-we-built-proofsql.js" defer></script>
+</head>
+<body class="modern-page dtb-page">
+<nav class="detleng-nav" aria-label="Primary navigation"></nav>
+<main id="main-content">
+  <section class="dtb-hero">
+    <div class="dtb-container dtb-hero-layout">
+      <div>
+        <p class="dtb-eyebrow">ENGINEERING CASE STUDY · HUMAN-LED, AI-ASSISTED</p>
+        <h1>How We Built <span>DeTLeng ProofSQL.</span></h1>
+        <p class="dtb-lead">Three repositories. One intelligent analytics platform. One stubborn question: <strong>“Who verifies the AI?”</strong></p>
+        <p class="dtb-hero-note">From integration and production data to a browser SQL engine, an unexpected bug, a disciplined patch, and real verification evidence.</p>
+        <div class="dtb-hero-actions">
+          <a class="dtb-primary" href="#build-journey">Explore the build journey <span aria-hidden="true">↓</span></a>
+          <a class="dtb-secondary" href="/ai-tasks.html">Try the 100 AI Tasks <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="dtb-ownership" aria-label="Project leadership and engineering ownership">
+        <p class="dtb-ownership-eyebrow">WHO DROVE THE BUILD?</p>
+        <h2>The human asked the questions. AI helped build the answers.</h2>
+        <p>Requirements, decisions, real-world tests, release control and defect discovery were driven by the DeTLeng project owner. AI helped with architecture, code, SQL mapping, debugging and documentation.</p>
+        <div class="dtb-owner-label">Muhammad Naveed Ishaque</div>
+        <div class="dtb-owner-role">Project owner &amp; implementation lead · DeTLeng</div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="dtb-container dtb-facts" aria-label="Project facts">
+    <div class="dtb-fact"><strong>3 → 1</strong><span>Repositories unified</span></div>
+    <div class="dtb-fact"><strong>100</strong><span>Approved AI Task mappings</span></div>
+    <div class="dtb-fact"><strong>5</strong><span>Original verified KPIs</span></div>
+    <div class="dtb-fact"><strong>9</strong><span>Analytics tables in full snapshot</span></div>
+  </section>
+
+  <section class="dtb-container dtb-journey" id="build-journey" aria-labelledby="dtb-journey-heading">
+    <div class="dtb-section-head">
+      <p class="dtb-eyebrow">THE BUILD JOURNEY</p>
+      <h2 id="dtb-journey-heading">Choose a chapter. Inspect the evidence.</h2>
+      <p>Follow each engineering decision in order—or select the part an employer wants to examine.</p>
+    </div>
+    <div class="dtb-timeline" role="tablist" aria-label="Engineering build chapters">
+      <button class="dtb-tab" type="button" role="tab" id="dtb-tab-1" aria-controls="dtb-panel-1" aria-selected="true" tabindex="0" data-step="0"><span>01</span> Unify</button>
+      <button class="dtb-tab" type="button" role="tab" id="dtb-tab-2" aria-controls="dtb-panel-2" aria-selected="false" tabindex="-1" data-step="1"><span>02</span> Ask why</button>
+      <button class="dtb-tab" type="button" role="tab" id="dtb-tab-3" aria-controls="dtb-panel-3" aria-selected="false" tabindex="-1" data-step="2"><span>03</span> Design</button>
+      <button class="dtb-tab" type="button" role="tab" id="dtb-tab-4" aria-controls="dtb-panel-4" aria-selected="false" tabindex="-1" data-step="3"><span>04</span> Build</button>
+      <button class="dtb-tab" type="button" role="tab" id="dtb-tab-5" aria-controls="dtb-panel-5" aria-selected="false" tabindex="-1" data-step="4"><span>05</span> Scale</button>
+      <button class="dtb-tab" type="button" role="tab" id="dtb-tab-6" aria-controls="dtb-panel-6" aria-selected="false" tabindex="-1" data-step="5"><span>06</span> Patch</button>
+      <button class="dtb-tab" type="button" role="tab" id="dtb-tab-7" aria-controls="dtb-panel-7" aria-selected="false" tabindex="-1" data-step="6"><span>07</span> Prove</button>
+    </div>
+    <div class="dtb-progress" aria-label="Journey progress"><div class="dtb-progress-fill" id="dtb-progress-fill"></div></div>
+    <p class="dtb-progress-caption" id="dtb-step-counter" aria-live="polite">Chapter 1 of 7 · Unify</p>
+
+    <div class="dtb-panel-container">
+      <article class="dtb-panel" id="dtb-panel-1" role="tabpanel" aria-labelledby="dtb-tab-1" data-panel="0">
+        <div class="dtb-chapter-label">01 / THE START</div>
+        <h3>Three systems were good. One coherent system would be better.</h3>
+        <p>DeTLeng originally had three separate repositories: a case-study website, a FastAPI/OpenAI backend, and BigQuery MCP analytics tools. Keeping these pieces aligned increased operational overhead.</p>
+        <div class="dtb-flow" aria-label="Repository consolidation"><span>Website</span><span>FastAPI + AI</span><span>BigQuery MCP tools</span><b aria-hidden="true">↓</b><strong>One unified DeTLeng codebase</strong></div>
+        <ul><li>Integrated 100 approved analytics tools into the unified backend.</li><li>Preserved the existing static website and AI Task cards.</li><li>Verified local tests, GitHub CI and Render deployment before relying on the unified service.</li></ul>
+        <div class="dtb-insight"><strong>Engineering decision</strong><p>Simplify deployment boundaries without compromising the working product.</p></div>
+      </article>
+      <article class="dtb-panel" id="dtb-panel-2" role="tabpanel" aria-labelledby="dtb-tab-2" data-panel="1">
+        <div class="dtb-chapter-label">02 / THE NEW QUESTION</div>
+        <h3>“Our AI answers look great. But who checks the numbers?”</h3>
+        <p>All 100 Task cards could query BigQuery and produce conversational explanations. The project owner then changed the acceptance standard: a polished answer was not enough. Visitors should be able to reproduce its numerical evidence.</p>
+        <div class="dtb-quote">The task wasn't to make AI sound more confident. It was to make the evidence independently inspectable.</div>
+        <ul><li>Keep the original AI answer visible.</li><li>Recalculate approved KPIs without another paid BigQuery or OpenAI request on the verification click.</li><li>Show exact differences and data provenance—not automatic green badges.</li></ul>
+        <div class="dtb-insight"><strong>Product decision</strong><p>Add a <em>Verify with SQL</em> control beneath eligible successful AI answers.</p></div>
+      </article>
+      <article class="dtb-panel" id="dtb-panel-3" role="tabpanel" aria-labelledby="dtb-tab-3" data-panel="2">
+        <div class="dtb-chapter-label">03 / THE ARCHITECTURE</div>
+        <h3>Two calculation paths. One transparent comparison.</h3>
+        <div class="dtb-paths"><div><span>LIVE ANSWER</span><p>Task card → FastAPI → approved BigQuery SQL → structured KPI → OpenAI explanation</p></div><div><span>INDEPENDENT CHECK</span><p>Verify button → static CSV + SHA-256 → browser DuckDB-Wasm → approved SQL → JavaScript comparison</p></div></div>
+        <p>The browser does not run arbitrary visitor SQL. It fetches a fixed, allowlisted query and the required static snapshot tables. It can report <strong>MATCH, MISMATCH, PARTIAL or NOT VERIFIABLE</strong> based on the numerical evidence available.</p>
+        <div class="dtb-insight"><strong>Trust boundary</strong><p>Matching numbers demonstrate reproducibility on the snapshot. They do not independently certify the source data or every statement in the AI prose.</p></div>
+      </article>
+      <article class="dtb-panel" id="dtb-panel-4" role="tabpanel" aria-labelledby="dtb-tab-4" data-panel="3">
+        <div class="dtb-chapter-label">04 / THE FIRST WORKING BUILD</div>
+        <h3>Start small. Validate the mathematics. Then ship a pilot.</h3>
+        <p>The processed <code>cs003_olist_analytics</code> layer was exported to a private D: drive. Four compact, column-reduced CSV files powered the initial five-KPI browser pilot.</p>
+        <ul><li>Total Revenue, Total Orders and Total Products.</li><li>Average Order Value and On-Time Delivery Rate.</li><li>Snapshot checksum validation, SQL provenance, popup interaction and regression tests.</li></ul>
+        <div class="dtb-result"><span>First live result</span><strong>15,843,553.24</strong><p>BigQuery-backed revenue = independent browser SQL revenue · difference 0.00</p></div>
+        <pre class="dtb-code"><code>SELECT ROUND(SUM(total_sale_value), 2) AS total_revenue
+FROM fact_sales;</code></pre>
+        <p class="dtb-code-caption">Illustrative unqualified SQL equivalent of the verified revenue calculation; the browser engine runs its approved query file against the snapshot.</p>
+        <div class="dtb-insight"><strong>Data governance</strong><p>Keep credentials private. Public snapshots require column review, pseudonymization, source attribution and redistribution checks; pseudonymized data is not necessarily anonymous.</p></div>
+      </article>
+      <article class="dtb-panel" id="dtb-panel-5" role="tabpanel" aria-labelledby="dtb-tab-5" data-panel="4">
+        <div class="dtb-chapter-label">05 / EXPANSION TO 100</div>
+        <h3>Move from a successful demo to a mapped verification platform.</h3>
+        <p>The architecture expanded to 100 approved SQL mappings and a nine-table <code>full-v2</code> static snapshot. The backend supplied structured evidence for scalar KPIs and multirow reports while protecting private identifiers.</p>
+        <div class="dtb-file-grid"><code>backend/analytics/tools/*.py</code><code>backend/proofsql_metadata.py</code><code>proofsql/queries/full-v2/</code><code>proofsql/engine/</code></div>
+        <ul><li>Run Python and JavaScript regression tests.</li><li>Check the 100 SQL definitions and snapshot manifest.</li><li>Deploy the static site through GitHub Pages and the backend through Render separately.</li><li>Preserve accurate outcomes; 100 mappings never meant 100 automatic MATCH results.</li></ul>
+        <div class="dtb-insight"><strong>What changed?</strong><p>The pilot's single-object <code>verification.metrics</code> expanded to allow <code>verification.records</code> for table-shaped results.</p></div>
+      </article>
+      <article class="dtb-panel" id="dtb-panel-6" role="tabpanel" aria-labelledby="dtb-tab-6" data-panel="5">
+        <div class="dtb-chapter-label">06 / THE UNEXPECTED BUG &amp; PATCH</div>
+        <h3>The queries were ready. The buttons were not.</h3>
+        <p>Before an employer demo, the project owner tested beyond the early pilot and found many answers without a Verify button. The missing-button cause was not a missing SQL mapping: the frontend only accepted the old <code>metrics</code> field, while expanded responses could contain only <code>records</code>.</p>
+        <div class="dtb-code-head">BEFORE · Pilot-only gate</div>
+        <pre class="dtb-code"><code>if (evidence &amp;&amp; evidence.tool &amp;&amp; evidence.metrics &amp;&amp;
+    (!tool || evidence.tool === tool)) {</code></pre>
+        <div class="dtb-code-head dtb-code-head-good">AFTER · Compatible evidence gate</div>
+        <pre class="dtb-code"><code>if (evidence &amp;&amp; evidence.tool &amp;&amp;
+    (evidence.metrics || Array.isArray(evidence.records)) &amp;&amp;
+    (!tool || evidence.tool === tool)) {</code></pre>
+        <p>One targeted edit to <code>chat-widget.js</code> was tested locally, reviewed in a Git diff, committed and retested in production. The backend, snapshots and successful five-KPI pilot did not need to be rebuilt.</p>
+        <div class="dtb-insight"><strong>Engineering lesson</strong><p>A green test suite cannot replace checking the entire user journey: Task → answer → button → SQL → comparison.</p></div>
+      </article>
+      <article class="dtb-panel" id="dtb-panel-7" role="tabpanel" aria-labelledby="dtb-tab-7" data-panel="6">
+        <div class="dtb-chapter-label">07 / THE EVIDENCE &amp; OWNERSHIP</div>
+        <h3>What was observed. What was not claimed.</h3>
+        <div class="dtb-table-wrap"><table class="dtb-table"><thead><tr><th>Live check</th><th>Observed outcome</th></tr></thead><tbody>
+          <tr><td>Original Revenue Pilot</td><td><strong>MATCH</strong> · 15,843,553.24 on both paths</td></tr>
+          <tr><td>Task #92 · Month Over Month Growth</td><td>Button and executing SQL observed; final comparison not captured</td></tr>
+          <tr><td>Task #96 · Yearly Revenue</td><td><strong>MATCH</strong> · six numeric comparisons</td></tr>
+          <tr><td>Task #100 · Top Products</td><td><strong>MATCH</strong> · ten numeric comparisons</td></tr>
+        </tbody></table></div>
+        <p><strong>Human project lead:</strong> defined goals, directed architecture, managed exports and deployments, demanded independent verification, tested production and discovered the pre-presentation defect.</p>
+        <p><strong>AI engineering assistant:</strong> supported architecture, code, mappings, tests, debugging and documentation. The project owner's decisions and hands-on verification drove acceptance.</p>
+        <div class="dtb-insight"><strong>Honest project status</strong><p>The full-range verification architecture is working on observed later tasks. This is <em>not</em> a claim that all 100 tasks were individually tested and matched. A complete outcome matrix and performance review remain valuable follow-up work.</p></div>
+      </article>
+    </div>
+
+    <div class="dtb-panel-controls">
+      <button id="dtb-prev" type="button" class="dtb-control" disabled aria-label="Previous chapter">← Previous</button>
+      <span id="dtb-panel-live" class="dtb-current-title" aria-live="polite">Unify</span>
+      <button id="dtb-next" type="button" class="dtb-control">Next chapter →</button>
+    </div>
+  </section>
+
+  <section class="dtb-container dtb-closeout">
+    <div><p class="dtb-eyebrow">ENGINEERING PRINCIPLE</p><h2>Build → test → challenge → patch → verify → document.</h2><p><strong>100 SQL mappings ≠ 100 verified user journeys.</strong> A polished product needs evidence of real behavior, not just generated code.</p></div>
+    <div class="dtb-closeout-links">
+      <a href="/docs/DeTLeng_ProofSQL_How_To_Build_2026-11-14.md" download>Download the build record (.md) ↓</a>
+      <a href="/ai-tasks.html">Open the live AI Tasks ↗</a>
+      <a href="https://github.com/Navid-Ishaq/detleng-case-studies" target="_blank" rel="noopener noreferrer">Inspect the source repository ↗</a>
+    </div>
+  </section>
+</main>
+<script src="/site-shell.js"></script>
+<script src="/chat-widget.js"></script>
+</body>
+</html>
