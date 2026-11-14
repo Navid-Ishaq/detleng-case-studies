@@ -124,7 +124,7 @@
       // backend supplies exact numeric KPI evidence for this allowlisted tool.
       const answerElement = waitElement.nextElementSibling;
       const evidence = data.verification;
-      if (evidence && evidence.tool && evidence.metrics && (!tool || evidence.tool === tool)) {
+      if (evidence && evidence.tool && (evidence.metrics || Array.isArray(evidence.records)) && (!tool || evidence.tool === tool)) {
         const supported = ["total_revenue","total_orders","total_products","product_count","average_order_value","delivery_success_rate","on_time_deliveries","executive_dashboard","business_summary","sales_summary","delivery_summary"];
         if (supported.includes(evidence.tool) || Array.isArray(evidence.records)) {
           const verifyButton = document.createElement("button");
