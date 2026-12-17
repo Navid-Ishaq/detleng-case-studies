@@ -93,3 +93,43 @@ body.reader .guide h2{font-size:clamp(28px,3.8vw,46px)!important;letter-spacing:
  .reader .detleng-content pre{white-space:pre-wrap;overflow-wrap:anywhere}
 }
 @media(max-width:900px){.reader .site-nav-inner{min-height:73px}.reading-tools{top:73px}}
+
+/* DeTLeng AI Tasks 100 navigation */
+.site-menu a.top-tasks,
+.site-menu a.top-tasks[aria-current] {
+    background:#155eef !important;
+    color:#ffffff !important;
+    font:700 14px/1.35 "Segoe UI",Arial,sans-serif;
+    border:1px solid #155eef;
+    border-radius:10px;
+    padding:11px 14px;
+    white-space:nowrap;
+    text-align:center;
+    transition:all .2s ease;
+}
+.site-menu a.top-tasks small {
+    font-size:12px;
+    font-weight:700;
+    color:white;
+}
+.site-menu a.top-tasks:hover {
+    background:#104bc9 !important;
+    color:white !important;
+    box-shadow:0 6px 16px #155eef35;
+    transform:translateY(-2px);
+}
+@media(min-width:901px){
+    .site-nav-inner{max-width:1480px}
+}
+@media(min-width:901px) and (max-width:1280px){
+    .site-brand-copy{display:none}
+    .site-menu{gap:2px}
+    .site-menu>a{padding-inline:7px;font-size:13px}
+}
+@media(min-width:901px) and (max-width:1050px){
+    .site-menu>a,.site-menu .site-cta{
+        font-size:12px;
+        padding-inline:5px;
+    }
+    .site-menu a.top-tasks{padding:10px 8px}
+}

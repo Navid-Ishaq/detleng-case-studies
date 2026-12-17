@@ -5,12 +5,18 @@
   const study=tasks?2:urls.indexOf(path);
   const links=[['/index.html','Home'],...urls.map((url,i)=>[url,'Case Study '+['One','Two','Three'][i]]),['/articles.html','Articles']];
   const navigation=links.map(([url,label])=>{
-    const active=url===(tasks?urls[2]:path==='/'?'/index.html':path);
+    const active=url===(path==='/'?'/index.html':path);
     return `<a href="${url}" ${active?'aria-current="page"':''}>${label}</a>`;
   }).join('');
   const nav=document.querySelector('.detleng-nav');
   if(nav){
     nav.innerHTML=`<div class="site-nav-inner"><a class="site-brand" href="/index.html" aria-label="DeTLeng Case Studies home"><span class="site-brand-mark" aria-hidden="true">D</span><span class="site-brand-copy"><strong>DeTLeng Case Studies</strong><small>Systems, evidence, decisions</small></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button><div class="site-menu" id="site-menu">${navigation}<a class="site-cta" href="https://automation.detleng.com/#desk" target="_blank" rel="noopener noreferrer" aria-label="Discuss at Automation Desk, opens in a new tab">Discuss at Automation Desk ↗</a></div></div>`;
+    const aiLink=document.createElement('a');
+    aiLink.href='/ai-tasks.html';
+    aiLink.className='top-tasks';
+    aiLink.innerHTML='AI Tasks &nbsp;<small>100</small>';
+    if(tasks) aiLink.setAttribute('aria-current','page');
+    nav.querySelector('.site-menu a[href="/cs/003.html"]').after(aiLink);
     const button=nav.querySelector('.menu-button'),menu=nav.querySelector('.site-menu');
     button.addEventListener('click',()=>{const open=menu.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open));});
   }
